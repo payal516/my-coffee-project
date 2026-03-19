@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body>
+
+<div class="orders-container">
+
+    <h1 class="orders-title">My Orders</h1>
+
+    {% if orders|length == 0 %}
+        <p class="no-orders">You haven't ordered anything yet ☕</p>
+    {% else %}
+
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-serial">#{{ loop.index }}</div>
+            <div class="order-item">{{ order.item }}</div>
+            <div class="order-price">₹ {{ order.price }}</div>
+            <a class="delete-btn" href="/delete-order/{{ order.id }}">Delete</a>
+        </div>
+        {% endfor %}
+
+    {% endif %}
+
+    <a class="back-home" href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

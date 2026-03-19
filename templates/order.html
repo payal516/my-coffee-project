@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Orders</title>
+    <style>
+        body{
+            background:black;
+            color:white;
+            font-family:Arial;
+        }
+        table{
+            width:60%;
+            margin:50px auto;
+            border-collapse:collapse;
+        }
+        th, td{
+            padding:12px;
+            border:1px solid #555;
+            text-align:center;
+        }
+        th{
+            background:#e4b381;
+            color:black;
+        }
+        h1{
+            text-align:center;
+            margin-top:30px;
+        }
+        a{
+            color:#e4b381;
+        }
+    </style>
+</head>
+<body>
+<center>
+<h1>☕ Coffee Orders</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Coffee</th>
+        <th>Time</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.coffee_name }}</td>
+        <td>{{ order.order_time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p style="text-align:center;">
+    <a href="/">⬅ Back to Home</a>
+</p>
+</center>
+</body>
+</html>
